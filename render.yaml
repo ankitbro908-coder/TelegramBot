@@ -1,13 +1,12 @@
 services:
   - type: web
+    name: reportbot
     plan: free
-    name: ReportBot
-    env: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: python main.py
-    repo: https://github.com/StarkFRG/Telegram-Report-Bot
-    branch: master
-    autoDeploy: false
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: python3 main.py
+    healthCheckPath: /
+    autoDeploy: true
     envVars:
       - key: BOT_TOKEN
         sync: false

@@ -1,18 +1,32 @@
 import os
 import time
 
+
+def _require_env(name):
+    value = os.environ.get(name)
+    if value is None or not value.strip():
+        raise RuntimeError(f"{name} environment variable is required")
+    return value
+
+
+def _get_bool_env(name, default):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
 class Config(object):
     # Pyrogram Client
-    API_ID    = int(os.environ.get("API_ID", "28802762"))  # ⚠️ Required
-    API_HASH  = os.environ.get("API_HASH", "66c6abb9b03049456c84cfd740170625") # ⚠️ Required
-    BOT_TOKEN = os.environ.get("BOT_TOKEN", "8526524381:AAGLcIIrWCsk4XzD8-pyloXFLzBeLdARdR4") # ⚠️ Required
+    API_ID    = int(_require_env("API_ID"))  # Required
+    API_HASH  = _require_env("API_HASH")  # Required
+    BOT_TOKEN = _require_env("BOT_TOKEN")  # Required
     
     # Other Configs
     BOT_START_TIME = time.time()
-    OWNER = int(os.environ.get("OWNER", "7738104912")) # ⚠️ Required
+    OWNER = int(_require_env("OWNER"))  # Required
 
     # Web Response Config
-    WEBHOOK = bool(os.environ.get("WEBHOOK", True))
+    WEBHOOK = _get_bool_env("WEBHOOK", True)
     PORT = int(os.environ.get("PORT", "8080"))
 
 class Txt(object):
