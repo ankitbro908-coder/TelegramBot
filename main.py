@@ -50,7 +50,10 @@ class Bot(Client):
         await web.TCPSite(app, "0.0.0.0", Config.PORT).start()
         
         logging.info(f"✅ {me.first_name} (Pyrogram v{__version__}, Layer {layer}) started! ✅")
-        await self.send_message(Config.OWNER, f"**__{me.first_name} Iꜱ Sᴛᴀʀᴛᴇᴅ.....✨️__**")
+        try:
+            await self.send_message(Config.OWNER, f"**__{me.first_name} Iꜱ Sᴛᴀʀᴛᴇᴅ.....✨️__**")
+        except Exception as exc:
+            logging.warning(f"Could not send startup notification to OWNER: {exc}")
 
     async def stop(self, *args):
         await super().stop()
