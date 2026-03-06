@@ -3,13 +3,13 @@ import time
 
 class Config(object):
     # Pyrogram Client
-    API_ID    = int(os.environ.get("API_ID", "28802762"))  # ⚠️ Required
-    API_HASH  = os.environ.get("API_HASH", "66c6abb9b03049456c84cfd740170625") # ⚠️ Required
-    BOT_TOKEN = os.environ.get("BOT_TOKEN", "8526524381:AAGLcIIrWCsk4XzD8-pyloXFLzBeLdARdR4") # ⚠️ Required
+    API_ID    = int(os.environ.get("API_ID", "0"))
+    API_HASH  = os.environ.get("API_HASH", "")
+    BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
     
     # Other Configs
     BOT_START_TIME = time.time()
-    OWNER = int(os.environ.get("OWNER", "7738104912")) # ⚠️ Required
+    OWNER = int(os.environ.get("OWNER", "0"))
 
     # Web Response Config
     WEBHOOK = bool(os.environ.get("WEBHOOK", True))
